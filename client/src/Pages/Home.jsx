@@ -1,5 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import recycledBackpackImage from "../assets/recycled-backpack.jpg";
+import organicCottonTeeImage from "../assets/organic-cotton-tee.jpg";
+import homeComposterImage from "../assets/home-composter.jpg";
 
 // Custom icons for the application
 const Icons = {
@@ -840,9 +843,11 @@ const ReclassifyHome = () => {
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <div className="bg-white border-4 border-emerald-950 overflow-hidden shadow-[8px_8px_0px_rgba(6,78,59,1)] hover:shadow-[12px_12px_0px_rgba(6,78,59,1)] hover:-translate-x-1 hover:-translate-y-1 transition-all group">
-              <div className="h-48 bg-emerald-100 border-b-4 border-emerald-950 flex items-center justify-center text-6xl group-hover:scale-110 transition-transform">
-                🎒
-              </div>
+              <img
+                src={recycledBackpackImage}
+                alt="Recycled backpack"
+                className="w-full h-48 object-cover border-b-4 border-emerald-950 group-hover:scale-105 transition-transform"
+              />
               <div className="p-6">
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="text-xl font-extrabold text-emerald-950">
@@ -864,9 +869,11 @@ const ReclassifyHome = () => {
             </div>
 
             <div className="bg-white border-4 border-emerald-950 overflow-hidden shadow-[8px_8px_0px_rgba(6,78,59,1)] hover:shadow-[12px_12px_0px_rgba(6,78,59,1)] hover:-translate-x-1 hover:-translate-y-1 transition-all group">
-              <div className="h-48 bg-emerald-100 border-b-4 border-emerald-950 flex items-center justify-center text-6xl group-hover:scale-110 transition-transform">
-                👕
-              </div>
+              <img
+                src={organicCottonTeeImage}
+                alt="Organic cotton t-shirt"
+                className="w-full h-48 object-cover border-b-4 border-emerald-950 group-hover:scale-105 transition-transform"
+              />
               <div className="p-6">
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="text-xl font-extrabold text-emerald-950">
@@ -888,9 +895,11 @@ const ReclassifyHome = () => {
             </div>
 
             <div className="bg-white border-4 border-emerald-950 overflow-hidden shadow-[8px_8px_0px_rgba(6,78,59,1)] hover:shadow-[12px_12px_0px_rgba(6,78,59,1)] hover:-translate-x-1 hover:-translate-y-1 transition-all group">
-              <div className="h-48 bg-emerald-100 border-b-4 border-emerald-950 flex items-center justify-center text-6xl group-hover:scale-110 transition-transform">
-                🏠
-              </div>
+              <img
+                src={homeComposterImage}
+                alt="Composting supplies for a home garden"
+                className="w-full h-48 object-cover border-b-4 border-emerald-950 group-hover:scale-105 transition-transform"
+              />
               <div className="p-6">
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="text-xl font-extrabold text-emerald-950">
