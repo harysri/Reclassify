@@ -1082,10 +1082,14 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Components/Authcontext"; // FIX: import useAuth to access login function
 import { Link } from "react-router-dom";
+import { motion as Motion, AnimatePresence } from "framer-motion";
+import { useEnter, useFade } from "../utils/motion";
 
 const Login = () => {
   const navigate = useNavigate();
   const { login } = useAuth(); // FIX: use context login, not localStorage directly
+  const enter = useEnter();
+  const fade = useFade();
 
   const [userType, setUserType] = useState("user");
   const [formData, setFormData] = useState({
@@ -1213,10 +1217,13 @@ const Login = () => {
   const rc = ROLE_CONFIG[userType];
 
   return (
-    <div className="min-h-screen bg-[#fcfdfa] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+    <Motion.div
+      {...fade()}
+      className="min-h-screen bg-[#fcfdfa] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center"
+    >
       <div className="max-w-md w-full">
         {/* Header */}
-        <div className="text-center mb-8">
+        <Motion.div {...enter(0)} className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-4">
             <div className="w-12 h-12 bg-emerald-600 border-4 border-emerald-950 flex items-center justify-center shadow-[4px_4px_0px_rgba(6,78,59,1)]">
               <span className="text-2xl">♻️</span>
@@ -1231,10 +1238,13 @@ const Login = () => {
           <p className="text-emerald-800 font-medium">
             Sign in to continue your sustainability journey
           </p>
-        </div>
+        </Motion.div>
 
         {/* Role toggle */}
-        <div className="bg-white border-4 border-emerald-950 p-2 mb-6 shadow-[8px_8px_0px_rgba(6,78,59,1)]">
+        <Motion.div
+          {...enter(0.08)}
+          className="bg-white border-4 border-emerald-950 p-2 mb-6 shadow-[8px_8px_0px_rgba(6,78,59,1)]"
+        >
           <div className="grid grid-cols-3 gap-2">
             {[
               {
@@ -1269,19 +1279,26 @@ const Login = () => {
               </button>
             ))}
           </div>
-        </div>
+        </Motion.div>
 
         {/* Login error */}
-        {loginError && (
-          <div className="mb-6 bg-red-100 border-4 border-red-500 p-4 shadow-[4px_4px_0px_rgba(239,68,68,1)]">
-            <p className="text-red-800 font-bold flex items-center gap-2">
-              ⚠️ {loginError}
-            </p>
-          </div>
-        )}
+        <AnimatePresence>
+          {loginError && (
+            <Motion.div
+              {...enter(0, -8)}
+              exit={{ opacity: 0 }}
+              className="mb-6 bg-red-100 border-4 border-red-500 p-4 shadow-[4px_4px_0px_rgba(239,68,68,1)]"
+            >
+              <p className="text-red-800 font-bold flex items-center gap-2">
+                ⚠️ {loginError}
+              </p>
+            </Motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Form */}
-        <form
+        <Motion.form
+          {...enter(0.12)}
           onSubmit={handleSubmit}
           className="bg-white border-4 border-emerald-950 p-8 shadow-[12px_12px_0px_rgba(6,78,59,1)] space-y-6"
           noValidate
@@ -1422,7 +1439,7 @@ const Login = () => {
               </a>
             </p>
           </div>
-        </form>
+        </Motion.form>
 
         <div className="mt-6 text-center">
           <p className="text-xs text-emerald-600 font-bold uppercase tracking-wider">
@@ -1430,7 +1447,7 @@ const Login = () => {
           </p>
         </div>
       </div>
-    </div>
+    </Motion.div>
   );
 };
 

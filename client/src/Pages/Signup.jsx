@@ -715,6 +715,8 @@
 //api integration with backend is added
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
+import { useEnter, useFade } from "../utils/motion";
 import { useAuth } from "../Components/Authcontext";
 
 const API_BASE_URL = "http://localhost:5000/api";
@@ -722,6 +724,8 @@ const API_BASE_URL = "http://localhost:5000/api";
 const Signup = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
+  const enter = useEnter();
+  const fade = useFade();
   const [userType, setUserType] = useState("user");
   const [formData, setFormData] = useState({
     // Common fields
@@ -1047,10 +1051,13 @@ const Signup = () => {
   const passwordStrength = getPasswordStrength(formData.password);
 
   return (
-    <div className="min-h-screen bg-[#fcfdfa] py-12 px-4 sm:px-6 lg:px-8">
+    <Motion.div
+      {...fade()}
+      className="min-h-screen bg-[#fcfdfa] py-12 px-4 sm:px-6 lg:px-8"
+    >
       <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-10">
+        <Motion.div {...enter(0)} className="text-center mb-10">
           <div className="flex items-center justify-center gap-3 mb-4">
             <div className="w-12 h-12 bg-emerald-600 border-4 border-emerald-950 flex items-center justify-center shadow-[4px_4px_0px_rgba(6,78,59,1)]">
               <span className="text-2xl">♻️</span>
@@ -1065,10 +1072,13 @@ const Signup = () => {
           <p className="text-emerald-800 font-medium">
             Join our community and start making a difference
           </p>
-        </div>
+        </Motion.div>
 
         {/* User Type Toggle */}
-        <div className="bg-white border-4 border-emerald-950 p-2 mb-8 shadow-[8px_8px_0px_rgba(6,78,59,1)]">
+        <Motion.div
+          {...enter(0.08)}
+          className="bg-white border-4 border-emerald-950 p-2 mb-8 shadow-[8px_8px_0px_rgba(6,78,59,1)]"
+        >
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -1093,11 +1103,14 @@ const Signup = () => {
               🚛 Driver
             </button>
           </div>
-        </div>
+        </Motion.div>
 
         {/* Success Message */}
         {submitSuccess && (
-          <div className="mb-6 bg-emerald-100 border-4 border-emerald-600 p-6 shadow-[8px_8px_0px_rgba(6,78,59,1)] text-center">
+          <Motion.div
+            {...enter(0)}
+            className="mb-6 bg-emerald-100 border-4 border-emerald-600 p-6 shadow-[8px_8px_0px_rgba(6,78,59,1)] text-center"
+          >
             <div className="text-5xl mb-2">🎉</div>
             <h3 className="text-2xl font-extrabold text-emerald-950 mb-2">
               Registration Successful!
@@ -1107,23 +1120,27 @@ const Signup = () => {
                 ? "Welcome! Please await admin verification before receiving pickups. Redirecting..."
                 : "Welcome to ReClassify. Redirecting to dashboard..."}
             </p>
-          </div>
+          </Motion.div>
         )}
 
         {/* API Error Message */}
         {apiError && (
-          <div className="mb-6 bg-red-100 border-4 border-red-500 p-6 shadow-[8px_8px_0px_rgba(239,68,68,1)] text-center">
+          <Motion.div
+            {...enter(0, -8)}
+            className="mb-6 bg-red-100 border-4 border-red-500 p-6 shadow-[8px_8px_0px_rgba(239,68,68,1)] text-center"
+          >
             <div className="text-4xl mb-2">⚠️</div>
             <h3 className="text-xl font-extrabold text-red-950 mb-2">
               Registration Failed
             </h3>
             <p className="text-red-800 font-medium">{apiError}</p>
-          </div>
+          </Motion.div>
         )}
 
         {/* Form */}
         {!submitSuccess && (
-          <form
+          <Motion.form
+            {...enter(0.12)}
             onSubmit={handleSubmit}
             className="bg-white border-4 border-emerald-950 p-8 shadow-[12px_12px_0px_rgba(6,78,59,1)] space-y-6"
             noValidate
@@ -1249,7 +1266,7 @@ const Signup = () => {
 
             {/* User Specific: Location */}
             {userType === "user" && (
-              <div>
+              <Motion.div {...enter(0, -8)}>
                 <label className="block text-sm font-extrabold uppercase tracking-wider text-emerald-950 mb-2">
                   Location/Zone *
                 </label>
@@ -1271,12 +1288,12 @@ const Signup = () => {
                     <span>⚠️</span> {errors.location}
                   </p>
                 )}
-              </div>
+              </Motion.div>
             )}
 
             {/* Driver Specific: Place */}
             {userType === "driver" && (
-              <div>
+              <Motion.div {...enter(0, -8)}>
                 <label className="block text-sm font-extrabold uppercase tracking-wider text-emerald-950 mb-2">
                   Operating Place/Zone *
                 </label>
@@ -1298,12 +1315,12 @@ const Signup = () => {
                     <span>⚠️</span> {errors.place}
                   </p>
                 )}
-              </div>
+              </Motion.div>
             )}
 
             {/* Driver Specific: License Number */}
             {userType === "driver" && (
-              <div>
+              <Motion.div {...enter(0, -8)}>
                 <label className="block text-sm font-extrabold uppercase tracking-wider text-emerald-950 mb-2">
                   Driver's License Number *
                 </label>
@@ -1328,7 +1345,7 @@ const Signup = () => {
                     <span>⚠️</span> {errors.licenseNumber}
                   </p>
                 )}
-              </div>
+              </Motion.div>
             )}
 
             {/* Password */}
@@ -1464,7 +1481,7 @@ const Signup = () => {
                 </a>
               </p>
             </div>
-          </form>
+          </Motion.form>
         )}
 
         {/* Admin Note */}
@@ -1475,7 +1492,7 @@ const Signup = () => {
           </p>
         </div>
       </div>
-    </div>
+    </Motion.div>
   );
 };
 
