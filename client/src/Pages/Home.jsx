@@ -1,5 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
+import { useEnter, useReveal, useFade } from "../utils/motion";
 import recycledBackpackImage from "../assets/recycled-backpack.jpg";
 import organicCottonTeeImage from "../assets/organic-cotton-tee.jpg";
 import homeComposterImage from "../assets/home-composter.jpg";
@@ -314,12 +316,22 @@ const FeatureItem = ({ icon: Icon, title, description, theme }) => {
 };
 
 const ReclassifyHome = () => {
+  const enter = useEnter();
+  const reveal = useReveal();
+  const fade = useFade();
+
   return (
-    <div className="min-h-screen bg-[#fcfdfa] font-sans text-emerald-950">
+    <Motion.div
+      {...fade()}
+      className="min-h-screen bg-[#fcfdfa] font-sans text-emerald-950"
+    >
       {/* Hero Section */}
-      <section className="bg-emerald-50 border-b-4 border-emerald-950 py-24 px-6 md:px-12">
+      <Motion.section
+        {...enter(0)}
+        className="bg-emerald-50 border-b-4 border-emerald-950 py-24 px-6 md:px-12"
+      >
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
+          <Motion.div {...enter(0.08)} className="space-y-8">
             <div className="inline-flex items-center gap-2 bg-white border-2 border-emerald-950 px-4 py-1 rounded-full shadow-[4px_4px_0px_rgba(6,78,59,1)]">
               <span className="relative flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -351,7 +363,7 @@ const ReclassifyHome = () => {
                 Join as Driver
               </Link>
             </div>
-          </div>
+          </Motion.div>
 
           {/* Visual: Simulated AI Scan */}
           <div className="bg-white border-4 border-emerald-950 p-6 shadow-[12px_12px_0px_rgba(6,78,59,1)] relative aspect-square flex items-center justify-center overflow-hidden">
@@ -379,10 +391,13 @@ const ReclassifyHome = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Motion.section>
 
       {/* Foundational Pillars */}
-      <section className="py-28 px-6 md:px-12 bg-[#f4f6f0]">
+      <Motion.section
+        {...reveal(0)}
+        className="py-28 px-6 md:px-12 bg-[#f4f6f0]"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <h2 className="text-5xl md:text-6xl font-extrabold tracking-tighter text-emerald-950 mb-6">
@@ -426,10 +441,13 @@ const ReclassifyHome = () => {
             />
           </div>
         </div>
-      </section>
+      </Motion.section>
 
       {/* User Module - Detailed Section */}
-      <section className="py-28 px-6 md:px-12 bg-emerald-50 border-y-4 border-emerald-950">
+      <Motion.section
+        {...reveal(0)}
+        className="py-28 px-6 md:px-12 bg-emerald-50 border-y-4 border-emerald-950"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center mb-16">
             <div>
@@ -638,10 +656,13 @@ const ReclassifyHome = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Motion.section>
 
       {/* Driver Module - Detailed Section */}
-      <section className="py-28 px-6 md:px-12 bg-blue-50 border-b-4 border-blue-950">
+      <Motion.section
+        {...reveal(0)}
+        className="py-28 px-6 md:px-12 bg-blue-50 border-b-4 border-blue-950"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center mb-16">
             <div className="order-2 md:order-1">
@@ -826,10 +847,13 @@ const ReclassifyHome = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Motion.section>
 
       {/* Rewards E-Commerce Showcase */}
-      <section className="py-28 px-6 md:px-12 bg-[#f4f6f0]">
+      <Motion.section
+        {...reveal(0)}
+        className="py-28 px-6 md:px-12 bg-[#f4f6f0]"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-5xl md:text-6xl font-extrabold tracking-tighter text-emerald-950 mb-6">
@@ -929,8 +953,8 @@ const ReclassifyHome = () => {
             </Link>
           </div>
         </div>
-      </section>
-    </div>
+      </Motion.section>
+    </Motion.div>
   );
 };
 
