@@ -12,10 +12,15 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useEnter, useReveal, useFade } from "../utils/motion";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
+  const enter = useEnter();
+  const reveal = useReveal();
+  const fade = useFade();
+  const reduce = useReducedMotion();
 
   // Step states: 'email' -> 'otp' -> 'password' -> 'success'
   const [step, setStep] = useState("email");
@@ -32,12 +37,24 @@ const ForgotPassword = () => {
   const [error, setError] = useState("");
   const [timer, setTimer] = useState(0);
 
-  // Animation Variants
-  const cardVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.95 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4 } },
-    exit: { opacity: 0, y: -20, scale: 0.95, transition: { duration: 0.3 } },
-  };
+  // Animation Variants (no movement when the user prefers reduced motion)
+  const cardVariants = reduce
+    ? { hidden: {}, visible: {}, exit: {} }
+    : {
+        hidden: { opacity: 0, y: 20, scale: 0.95 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: { duration: 0.4 },
+        },
+        exit: {
+          opacity: 0,
+          y: -20,
+          scale: 0.95,
+          transition: { duration: 0.3 },
+        },
+      };
 
   // --- LOGIC STARTS HERE (Unchanged) ---
 
@@ -242,7 +259,10 @@ const ForgotPassword = () => {
 
   // --- RENDER ---
   return (
-    <div className="min-h-screen bg-[#fcfdfa] font-sans text-emerald-950 flex flex-col">
+    <Motion.div
+      {...fade()}
+      className="min-h-screen bg-[#fcfdfa] font-sans text-emerald-950 flex flex-col"
+    >
       {/* Subtle background pattern */}
       <div className="fixed inset-0 z-0 opacity-30 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,emerald-950/10_1px,transparent_0)] bg-[length:24px_24px]" />
@@ -250,7 +270,7 @@ const ForgotPassword = () => {
 
       <div className="container mx-auto px-6 py-12 relative z-10 flex flex-col items-center justify-center min-h-screen">
         {/* Back Link */}
-        <div className="w-full max-w-md mb-8">
+        <Motion.div {...enter(0)} className="w-full max-w-md mb-8">
           <Link
             to="/login"
             className="inline-flex items-center text-emerald-800 hover:text-emerald-950 transition-colors duration-300 group font-bold text-sm uppercase tracking-wider"
@@ -258,17 +278,17 @@ const ForgotPassword = () => {
             <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform duration-300 text-emerald-600" />
             Back to Login
           </Link>
-        </div>
+        </Motion.div>
 
         {/* Main Card Container */}
-        <div className="w-full max-w-md relative">
+        <Motion.div {...enter(0.08)} className="w-full max-w-md relative">
           {/* Card with neo-brutalist shadow */}
           <div className="bg-white border-4 border-emerald-950 rounded-3xl shadow-[12px_12px_0px_rgba(6,78,59,1)] overflow-hidden">
             <div className="relative z-10 min-h-[500px] flex flex-col">
               <AnimatePresence mode="wait">
                 {/* STEP 1: Email Input */}
                 {step === "email" && (
-                  <motion.div
+                  <Motion.div
                     key="step1"
                     variants={cardVariants}
                     initial="hidden"
@@ -338,12 +358,12 @@ const ForgotPassword = () => {
                         </span>
                       </button>
                     </form>
-                  </motion.div>
+                  </Motion.div>
                 )}
 
                 {/* STEP 2: OTP Verification */}
                 {step === "otp" && (
-                  <motion.div
+                  <Motion.div
                     key="step2"
                     variants={cardVariants}
                     initial="hidden"
@@ -438,12 +458,12 @@ const ForgotPassword = () => {
                         Change email address
                       </button>
                     </form>
-                  </motion.div>
+                  </Motion.div>
                 )}
 
                 {/* STEP 3: New Password */}
                 {step === "password" && (
-                  <motion.div
+                  <Motion.div
                     key="step3"
                     variants={cardVariants}
                     initial="hidden"
@@ -552,12 +572,12 @@ const ForgotPassword = () => {
                         </span>
                       </button>
                     </form>
-                  </motion.div>
+                  </Motion.div>
                 )}
 
                 {/* STEP 4: Success */}
                 {step === "success" && (
-                  <motion.div
+                  <Motion.div
                     key="success"
                     variants={cardVariants}
                     initial="hidden"
@@ -590,15 +610,15 @@ const ForgotPassword = () => {
                     >
                       Return to Login
                     </Link>
-                  </motion.div>
+                  </Motion.div>
                 )}
               </AnimatePresence>
             </div>
           </div>
-        </div>
+        </Motion.div>
 
         {/* Footer Help */}
-        <div className="mt-8 text-center relative z-10">
+        <Motion.div {...reveal(0)} className="mt-8 text-center relative z-10">
           <p className="text-emerald-800 text-sm font-medium">
             Need help?{" "}
             <a
@@ -608,9 +628,9 @@ const ForgotPassword = () => {
               Contact Support
             </a>
           </p>
-        </div>
+        </Motion.div>
       </div>
-    </div>
+    </Motion.div>
   );
 };
 
