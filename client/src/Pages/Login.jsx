@@ -1084,6 +1084,7 @@ import { useAuth } from "../Components/Authcontext"; // FIX: import useAuth to a
 import { Link } from "react-router-dom";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import { useEnter, useFade } from "../utils/motion";
+import toast from "react-hot-toast";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -1154,9 +1155,13 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validateForm()) return;
+    if (!validateForm()) {
+      toast.error("Please fix the highlighted fields");
+      return;
+    }
     setIsSubmitting(true);
     setLoginError("");
+    const toastId = toast.loading("Signing you in...");
 
     try {
       // ── PRODUCTION ──────────────────────────────────────────────────────
@@ -1172,13 +1177,19 @@ const Login = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        setLoginError(data.message ?? "Login failed. Please try again.");
+        const message = data.message ?? "Login failed. Please try again.";
+        setLoginError(message);
+        toast.error(message, { id: toastId });
         return;
       }
 
       // FIX: login() writes to context + localStorage atomically.
       // Navbar reads from context so it updates instantly — no refresh needed.
       login(data.user, data.token);
+      toast.success(
+        `Welcome back, ${data.user.fullName?.split(" ")[0] ?? "there"}!`,
+        { id: toastId },
+      );
 
       // Redirect based on role
       const redirectMap = {
@@ -1189,6 +1200,9 @@ const Login = () => {
       navigate(redirectMap[data.user.role] ?? "/", { replace: true });
     } catch {
       setLoginError("Network error. Please check your connection.");
+      toast.error("Network error. Please check your connection.", {
+        id: toastId,
+      });
     } finally {
       setIsSubmitting(false);
     }
