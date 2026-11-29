@@ -718,6 +718,7 @@ import { useNavigate } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 import { useEnter, useFade } from "../utils/motion";
 import { useAuth } from "../Components/Authcontext";
+import toast from "react-hot-toast";
 
 const API_BASE_URL = "http://localhost:5000/api";
 
@@ -935,10 +936,12 @@ const Signup = () => {
     setApiError(null);
 
     if (!validateForm()) {
+      toast.error("Please fix the highlighted fields");
       return;
     }
 
     setIsSubmitting(true);
+    const toastId = toast.loading("Creating your account...");
 
     try {
       // Build request body based on user type
@@ -977,6 +980,10 @@ const Signup = () => {
       login(data.user, data.token);
 
       setSubmitSuccess(true);
+      toast.success(
+        `Welcome to ReClassify, ${data.user.fullName?.split(" ")[0] ?? "there"}!`,
+        { id: toastId },
+      );
 
       // Redirect after 2 seconds
       setTimeout(() => {
@@ -990,7 +997,9 @@ const Signup = () => {
         });
       }, 2000);
     } catch (err) {
-      setApiError(err.message || "Registration failed. Please try again.");
+      const message = err.message || "Registration failed. Please try again.";
+      setApiError(message);
+      toast.error(message, { id: toastId });
       setIsSubmitting(false);
     }
   };
