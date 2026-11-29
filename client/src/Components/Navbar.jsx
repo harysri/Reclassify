@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "./Authcontext";
+import toast from "react-hot-toast";
 
 // ── Route config per role ──────────────────────────────────────────────────
 const ROUTES = {
@@ -92,6 +93,7 @@ const Navbar = () => {
     logout(); // clears context + localStorage
     setIsProfileOpen(false);
     setIsMenuOpen(false);
+    toast.success("You have been logged out");
     navigate("/login"); // React Router navigate — no full reload
   };
 
