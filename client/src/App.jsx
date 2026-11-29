@@ -33,6 +33,7 @@ import DriverDetail from "./Pages/Admin/Driverdetail";
 import { AuthProvider } from "./Components/Authcontext";
 import ScrollToTop from "./Components/ScrollToTop";
 import ForgotPassword from "./Pages/ForgotPassword";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
@@ -41,6 +42,31 @@ function App() {
         <AuthProvider>
           <Navbar />
           <ScrollToTop />
+          <Toaster
+            position="top-right"
+            gutter={12}
+            containerStyle={{ top: 96, right: 16 }}
+            toastOptions={{
+              duration: 3200,
+              style: {
+                background: "#ffffff",
+                color: "#022c22",
+                border: "4px solid #022c22",
+                borderRadius: "12px",
+                boxShadow: "6px 6px 0px rgba(6,78,59,1)",
+                fontWeight: 700,
+                fontSize: "14px",
+                padding: "12px 16px",
+                maxWidth: "380px",
+              },
+              success: {
+                iconTheme: { primary: "#059669", secondary: "#ffffff" },
+              },
+              error: {
+                iconTheme: { primary: "#dc2626", secondary: "#ffffff" },
+              },
+            }}
+          />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
