@@ -25,11 +25,11 @@
   </p>
 
   <p>
-    <a href="#features">✨ Features</a> •
-    <a href="#tech-stack">🧱 Tech Stack</a> •
-    <a href="#getting-started">🚀 Quick Start</a> •
-    <a href="#api-endpoints">🔌 API</a> •
-    <a href="#screenshots">📸 Screenshots</a> •
+    <a href="#features"> Features</a> •
+    <a href="#tech-stack"> Tech Stack</a> •
+    <a href="#getting-started"> Quick Start</a> •
+    <a href="#api-endpoints"> API</a> •
+    <a href="#screenshots"> Screenshots</a> •
   </p>
 
   <br />
@@ -39,54 +39,54 @@
 
 **ReClassify** is a full-stack waste management ecosystem that combines **deep learning image classification**, **on-demand pickup logistics**, and a **gamified rewards marketplace** to make recycling rewarding.
 
-| Role           | What They Do                                                      |
-| -------------- | ----------------------------------------------------------------- |
-| 👤 **Users**   | Scan waste with AI, schedule pickups, earn points, redeem rewards |
-| 🚛 **Drivers** | Accept collection jobs, verify waste, earn income                 |
-| 🛠️ **Admins**  | Manage users, drivers, products, orders, and platform oversight   |
+| Role        | What They Do                                                      |
+| ----------- | ----------------------------------------------------------------- |
+| **Users**   | Scan waste with AI, schedule pickups, earn points, redeem rewards |
+| **Drivers** | Accept collection jobs, verify waste, earn income                 |
+| **Admins**  | Manage users, drivers, products, orders, and platform oversight   |
 
 ```
-🧑 User scans waste  →  🤖 AI classifies it  →  📦 Driver collects it
+User scans waste  →  AI classifies it  →  Driver collects it
                                                      ↓
-                     🛍️ User redeems points  ←  ⭐ Points credited
+                     User redeems points  ←  Points credited
 ```
 
 ---
 
 <a id="features"></a>
 
-## ✨ Features
+## Features
 
-### 👤 User Module
+### User Module
 
-| Feature                 | Description                                                                                                                                              |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🧠 **AI Waste Scanner** | Point your camera at any waste item. AI identifies material type (Plastic, Paper, Metal, Glass, Cardboard, Trash) with confidence scores & disposal tips |
-| 📅 **Smart Scheduling** | Book pickups at your convenience with preferred time slots. Real-time notifications when your driver is approaching                                      |
-| ⭐ **Gamified Rewards** | Earn points for every item scanned & collected. Unlock badges, climb leaderboards, track your CO₂ savings                                                |
-| 🛍️ **Eco-Shop**         | Redeem points for premium sustainable products — recycled backpacks, organic clothing, home composters & more                                            |
-| 📊 **Impact Dashboard** | Live stats: items recycled, CO₂ saved, point balance, badges earned, recent scans                                                                        |
+| Feature              | Description                                                                                                                                                |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AI Waste Scanner** | Point your camera at any waste item. AI identifies material type (Plastic, Paper, Metal, Glass, Cardboard, Trash) with confidence scores and disposal tips |
+| **Smart Scheduling** | Book pickups at your convenience with preferred time slots. Real-time notifications when your driver is approaching                                        |
+| **Gamified Rewards** | Earn points for every item scanned and collected. Unlock badges, climb leaderboards, track your CO₂ savings                                                |
+| **Eco-Shop**         | Redeem points for premium sustainable products: recycled backpacks, organic clothing, home composters and more                                             |
+| **Impact Dashboard** | Live stats: items recycled, CO₂ saved, point balance, badges earned, recent scans                                                                          |
 
-### 🚛 Driver Module
+### Driver Module
 
-| Feature                   | Description                                                                                    |
-| ------------------------- | ---------------------------------------------------------------------------------------------- |
-| 🗺️ **Smart Routing**      | AI-optimized collection routes that minimize travel time & fuel costs. Turn-by-turn navigation |
-| ✅ **Waste Verification** | Photo capture & digital signatures to confirm waste authenticity at pickup                     |
-| 🔔 **Live Updates**       | Real-time pickup requests, schedule changes, and in-app communication with users               |
-| 💰 **Earnings Dashboard** | Track daily earnings, completion rates, performance metrics, and weekly payouts                |
+| Feature                | Description                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| **Smart Routing**      | AI-optimized collection routes that minimize travel time and fuel costs. Turn-by-turn navigation |
+| **Waste Verification** | Photo capture and digital signatures to confirm waste authenticity at pickup                     |
+| **Live Updates**       | Real-time pickup requests, schedule changes, and in-app communication with users                 |
+| **Earnings Dashboard** | Track daily earnings, completion rates, performance metrics, and weekly payouts                  |
 
-### 🛠️ Admin Module
+### Admin Module
 
-| Feature                   | Description                                                 |
-| ------------------------- | ----------------------------------------------------------- |
-| 👥 **User Management**    | View, search, activate/deactivate all platform users        |
-| 🚚 **Driver Management**  | Onboard, verify, and manage driver partners                 |
-| 📦 **Product Management** | Add/edit reward products with image uploads & point pricing |
-| 📋 **Order Oversight**    | Monitor and fulfill reward redemptions                      |
-| 👁️ **Pickup Oversight**   | Real-time tracking of all pickups across the platform       |
+| Feature                | Description                                                   |
+| ---------------------- | ------------------------------------------------------------- |
+| **User Management**    | View, search, activate/deactivate all platform users          |
+| **Driver Management**  | Onboard, verify, and manage driver partners                   |
+| **Product Management** | Add/edit reward products with image uploads and point pricing |
+| **Order Oversight**    | Monitor and fulfill reward redemptions                        |
+| **Pickup Oversight**   | Real-time tracking of all pickups across the platform         |
 
-### 🤖 AI Classification
+### AI Classification
 
 | Detail          | Info                                               |
 | --------------- | -------------------------------------------------- |
@@ -100,7 +100,7 @@
 
 <a id="tech-stack"></a>
 
-## 🧱 Tech Stack
+## Tech Stack
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -143,7 +143,7 @@
 
 <a id="getting-started"></a>
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -154,14 +154,14 @@
 | Python  | >= 3.9 (for AI backend)         |
 | MongoDB | Atlas account (free tier works) |
 
-### 1️⃣ Clone
+### 1. Clone
 
 ```bash
 git clone https://github.com/harysri/Reclassify.git
 cd Reclassify
 ```
 
-### 2️⃣ Environment Variables
+### 2. Environment Variables
 
 Create `server/.env`:
 
@@ -174,7 +174,7 @@ ADMIN_EMAIL=admin@reclassify.com
 ADMIN_PASSWORD=Create your admin password here
 ```
 
-### 3️⃣ Backend
+### 3. Backend
 
 ```bash
 cd server
@@ -185,7 +185,7 @@ npm start
 # → Admin account seeded
 ```
 
-### 4️⃣ Frontend
+### 4. Frontend
 
 ```bash
 cd client
@@ -194,7 +194,7 @@ npm run dev
 # → http://localhost:5173
 ```
 
-### 5️⃣ AI Backend (optional)
+### 5. AI Backend (optional)
 
 ```bash
 cd torch_backend_py
@@ -215,12 +215,12 @@ python main.py
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 reclassify/
 │
-├── client/                          # 🎨 React Frontend
+├── client/                          # React Frontend
 │   ├── public/
 │   └── src/
 │       ├── Components/
@@ -260,7 +260,7 @@ reclassify/
 │       ├── App.jsx
 │       └── main.jsx
 │
-├── server/                          # 🖥️ Express API
+├── server/                          # Express API
 │   ├── config/
 │   │   └── seedAdmin.js             # Seeds default admin on startup
 │   ├── middleware/
@@ -287,12 +287,12 @@ reclassify/
 │   ├── index.js                     # Express app entry point
 │   └── package.json
 │
-├── torch_backend_py/                # 🤖 AI Microservice
+├── torch_backend_py/                # AI Microservice
 │   ├── main.py                      # FastAPI classification endpoint
 │   ├── requirements.txt             # torch, torchvision, fastapi, uvicorn, pillow
 │   └── weights/                     # Trained model weights
 │
-├── screenshots/                     # 📸 App screenshots
+├── screenshots/                     # App screenshots
 ├── README.md
 └── .gitignore
 ```
@@ -301,70 +301,70 @@ reclassify/
 
 <a id="api-endpoints"></a>
 
-## 🔌 API Endpoints
+## API Endpoints
 
 > All endpoints (except auth) require `Authorization: Bearer <jwt_token>` header.
 
-### 🔐 Authentication
+### Authentication
 
 | Method | Endpoint             | Description                    | Auth |
 | :----- | :------------------- | :----------------------------- | :--- |
-| `POST` | `/api/auth/register` | Create user account            | ❌   |
-| `POST` | `/api/auth/login`    | Login → returns JWT token      | ❌   |
-| `GET`  | `/api/auth/profile`  | Get authenticated user profile | ✅   |
+| `POST` | `/api/auth/register` | Create user account            | No   |
+| `POST` | `/api/auth/login`    | Login and return a JWT token   | No   |
+| `GET`  | `/api/auth/profile`  | Get authenticated user profile | Yes  |
 
-### 👤 User
+### User
 
-| Method | Endpoint              | Description                     | Auth |
-| :----- | :-------------------- | :------------------------------ | :--- |
-| `GET`  | `/api/user/dashboard` | User dashboard stats & metrics  | ✅   |
-| `PUT`  | `/api/user/profile`   | Update profile details          | ✅   |
-| `GET`  | `/api/user/rewards`   | Reward points balance & history | ✅   |
+| Method | Endpoint              | Description                       | Auth |
+| :----- | :-------------------- | :-------------------------------- | :--- |
+| `GET`  | `/api/user/dashboard` | User dashboard stats and metrics  | Yes  |
+| `PUT`  | `/api/user/profile`   | Update profile details            | Yes  |
+| `GET`  | `/api/user/rewards`   | Reward points balance and history | Yes  |
 
-### 🚛 Driver
+### Driver
 
 | Method | Endpoint                          | Description                                        | Auth |
 | :----- | :-------------------------------- | :------------------------------------------------- | :--- |
-| `GET`  | `/api/driver/dashboard`           | Driver earnings & job stats                        | ✅   |
-| `GET`  | `/api/driver/bookings`            | Assigned pickup requests                           | ✅   |
-| `PUT`  | `/api/driver/bookings/:id/status` | Update job status (accepted/in_progress/completed) | ✅   |
+| `GET`  | `/api/driver/dashboard`           | Driver earnings and job stats                      | Yes  |
+| `GET`  | `/api/driver/bookings`            | Assigned pickup requests                           | Yes  |
+| `PUT`  | `/api/driver/bookings/:id/status` | Update job status (accepted/in_progress/completed) | Yes  |
 
-### 📦 Bookings
+### Bookings
 
 | Method | Endpoint             | Description                 | Auth |
 | :----- | :------------------- | :-------------------------- | :--- |
-| `POST` | `/api/bookings`      | Create new pickup booking   | ✅   |
-| `GET`  | `/api/bookings/user` | Get current user's bookings | ✅   |
-| `GET`  | `/api/bookings/:id`  | Get single booking details  | ✅   |
+| `POST` | `/api/bookings`      | Create new pickup booking   | Yes  |
+| `GET`  | `/api/bookings/user` | Get current user's bookings | Yes  |
+| `GET`  | `/api/bookings/:id`  | Get single booking details  | Yes  |
 
-### 🛍️ Shop & Orders
+### Shop and Orders
 
-| Method | Endpoint                 | Description                  | Auth |
-| :----- | :----------------------- | :--------------------------- | :--- |
-| `GET`  | `/api/shop/products`     | List all reward products     | ❌   |
-| `GET`  | `/api/shop/products/:id` | Get product details          | ❌   |
-| `POST` | `/api/orders`            | Redeem points → create order | ✅   |
-| `GET`  | `/api/orders/user`       | Get user's order history     | ✅   |
+| Method | Endpoint                 | Description                    | Auth |
+| :----- | :----------------------- | :----------------------------- | :--- |
+| `GET`  | `/api/shop/products`     | List all reward products       | No   |
+| `GET`  | `/api/shop/products/:id` | Get product details            | No   |
+| `POST` | `/api/orders`            | Redeem points and create order | Yes  |
+| `GET`  | `/api/orders/user`       | Get user's order history       | Yes  |
 
-### 🛠️ Admin
+### Admin
 
-| Method | Endpoint                     | Description            | Auth     |
-| :----- | :--------------------------- | :--------------------- | :------- |
-| `GET`  | `/api/admin/users`           | List all users         | ✅ Admin |
-| `GET`  | `/api/admin/drivers`         | List all drivers       | ✅ Admin |
-| `POST` | `/api/admin/products`        | Create reward product  | ✅ Admin |
-| `PUT`  | `/api/admin/products/:id`    | Update product details | ✅ Admin |
-| `POST` | `/api/admin/products/upload` | Upload product image   | ✅ Admin |
-| `GET`  | `/api/admin/bookings`        | All bookings oversight | ✅ Admin |
-| `GET`  | `/api/admin/orders`          | All orders oversight   | ✅ Admin |
+| Method | Endpoint                     | Description            | Auth       |
+| :----- | :--------------------------- | :--------------------- | :--------- |
+| `GET`  | `/api/admin/users`           | List all users         | Yes, Admin |
+| `GET`  | `/api/admin/drivers`         | List all drivers       | Yes, Admin |
+| `POST` | `/api/admin/products`        | Create reward product  | Yes, Admin |
+| `PUT`  | `/api/admin/products/:id`    | Update product details | Yes, Admin |
+| `POST` | `/api/admin/products/upload` | Upload product image   | Yes, Admin |
+| `GET`  | `/api/admin/bookings`        | All bookings oversight | Yes, Admin |
+| `GET`  | `/api/admin/orders`          | All orders oversight   | Yes, Admin |
 
-### 🤖 AI Waste Classification
+### AI Waste Classification
 
-| Method | Endpoint              | Description                                       | Auth |
-| :----- | :-------------------- | :------------------------------------------------ | :--- |
-| `POST` | `/api/waste/classify` | Upload image → AI returns waste type & confidence | ✅   |
+| Method | Endpoint              | Description                                        | Auth |
+| :----- | :-------------------- | :------------------------------------------------- | :--- |
+| `POST` | `/api/waste/classify` | Upload image; AI returns waste type and confidence | Yes  |
 
-### ❤️ Health
+### Health
 
 | Method | Endpoint      | Description          |
 | :----- | :------------ | :------------------- |
@@ -376,50 +376,43 @@ reclassify/
 
 ## Screenshots
 
-<div align="center">
-  <h3 align="left">Home Page</h3>
-  <img src="./screenshots/Home.png" alt="Home Page" width="800"/>
+### Home Page
 
-  <img src="./screenshots/home2.png" alt="" width="800"/>
+![Home Page](./screenshots/Home.png)
+![Home Page](./screenshots/home2.png)
+![Home Page](./screenshots/home3.png)
+![Home Page](./screenshots/home4.png)
 
-  <img src="./screenshots/home3.png" alt="Home Page" width="800"/>
+### User Dashboard
 
-  <img src="./screenshots/home4.png" alt="Home Page" width="800"/>
+![User Dashboard](./screenshots/user-dashboard.png)
 
-  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:16px;">
-    <div>
-      <h4 align="left">User Dashboard</h4>
-      <img src="./screenshots/user-dashboard.png" alt="User Dashboard" width="800"/>
-    </div>
-    <div>
-      <h4 align="left">AI Scanner</h4>
-      <img src="./screenshots/scanner.png" alt="AI Scanner" width="800"/>
-    </div>
-    <div>
-      <h4 align="left">Schedule Pickup</h4>
-      <img src="./screenshots/schedule-pickup.png" alt="Schedule Pickup" width="800"/>
-    </div>
-    <div>
-      <h4 align="left">Rewards Shop</h4>
-      <img src="./screenshots/shop.png" alt="Rewards Shop" width="800"/><span style="display:block; text-align:center; margin:8px 0;"></span>
-      <img src="./screenshots/shop2.png" alt="Rewards Shop" width="800"/>
-    </div>
-    <div>
-      <h4 align="left">Driver Dashboard</h4>
-      <img src="./screenshots/driver-dashboard.png" alt="Driver Dashboard" width="800"/>
-    </div>
-    <div>
-      <h4 align="left">Admin Dashboard</h4>
-      <img src="./screenshots/admin-dashboard.png" alt="Admin Dashboard" width="800"/>
-    </div>
-  </div>
-</div>
+### AI Scanner
+
+![AI Scanner](./screenshots/scanner.png)
+
+### Schedule Pickup
+
+![Schedule Pickup](./screenshots/schedule-pickup.png)
+
+### Rewards Shop
+
+![Rewards Shop](./screenshots/shop.png)
+![Rewards Shop](./screenshots/shop2.png)
+
+### Driver Dashboard
+
+![Driver Dashboard](./screenshots/driver-dashboard.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](./screenshots/admin-dashboard.png)
 
 ---
 
-## 💡 Usage Guide
+## Usage Guide
 
-### As a 👤 User
+### As a User
 
 ```
 Sign Up → Scan Waste → Schedule Pickup → Driver Collects → Earn Points → Shop Rewards
@@ -432,7 +425,7 @@ Sign Up → Scan Waste → Schedule Pickup → Driver Collects → Earn Points �
 5. **Shop Rewards** — Browse the Eco-Shop and redeem points for sustainable products.
 6. **Track Impact** — Monitor your CO₂ savings, recycling stats, and badges on the dashboard.
 
-### As a 🚛 Driver
+### As a Driver
 
 ```
 Register → Set Zone → Accept Jobs → Verify Collection → Get Paid
@@ -444,7 +437,7 @@ Register → Set Zone → Accept Jobs → Verify Collection → Get Paid
 4. **Complete** — Mark job as completed. Points are auto-awarded to the user.
 5. **Get Paid** — Track earnings and receive weekly payouts.
 
-### As a 🛠️ Admin
+### As a Admin
 
 ```
 Login → Manage Platform → Oversee Operations
@@ -458,7 +451,7 @@ Login → Manage Platform → Oversee Operations
 
 ---
 
-## 🔮 Roadmap
+## Roadmap
 
 - [ ] **Real-time GPS tracking** for active pickups
 - [ ] **Multi-language support** (i18n)
@@ -474,25 +467,7 @@ Login → Manage Platform → Oversee Operations
 
 ---
 
-## 🤝 Contributing
-
-Contributions are welcome and appreciated!
-
-```bash
-# 1. Fork the repo
-# 2. Create your feature branch
-git checkout -b feature/amazing-feature
-
-# 3. Commit your changes
-git commit -m "Add amazing feature"
-
-# 4. Push to the branch
-git push origin feature/amazing-feature
-
-# 5. Open a Pull Request
-```
-
-## 👤 Author
+## Author
 
 **Srihari Satheeshan**
 
@@ -503,7 +478,7 @@ git push origin feature/amazing-feature
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - [PyTorch](https://pytorch.org/) — Deep learning framework powering waste classification
 - [Tailwind CSS](https://tailwindcss.com/) — Utility-first CSS that makes styling effortless
