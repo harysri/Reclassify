@@ -397,6 +397,7 @@
 // export default UserManagement;
 //updated with api integeration with backend
 import React, { useState, useEffect, useMemo } from "react";
+import ExportCsvButton from "../../Components/ExportCsvButton";
 import { Link } from "react-router-dom";
 
 // ── Helpers ────────────────────────────────────────────────────────────────
@@ -563,6 +564,18 @@ const UserManagement = () => {
                 </button>
               ))}
             </div>
+            <ExportCsvButton
+              filename="users.csv"
+              columns={[
+                { header: "Name", accessor: (u) => u.fullName },
+                { header: "Email", accessor: (u) => u.email },
+                { header: "Location", accessor: (u) => u.location },
+                { header: "Pickups", accessor: (u) => u.pickups },
+                { header: "Points", accessor: (u) => u.points },
+                { header: "Status", accessor: (u) => u.status },
+              ]}
+              rows={displayed}
+            />
           </div>
         </div>
 
