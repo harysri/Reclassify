@@ -196,21 +196,15 @@ npm run dev
 
 ### 5. AI Backend (optional)
 
-```bash
+Run these commands from the repository root in PowerShell:
+
+```powershell
 cd torch_backend_py
 
-# Windows
 python -m venv venv
-venv\Scripts\activate
-
-# macOS / Linux
-# python3 -m venv venv
-# source venv/bin/activate
-
-pip install -r requirements.txt
-python main.py
-# → FastAPI running on http://localhost:8000
-# → Swagger docs at http://localhost:8000/docs
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
 ```
 
 ---
@@ -457,12 +451,10 @@ Login → Manage Platform → Oversee Operations
 - [ ] **Multi-language support** (i18n)
 - [ ] **React Native mobile app**
 - [ ] **WhatsApp / SMS push notifications**
-- [ ] **Advanced admin analytics** (charts, export)
 - [ ] **Driver rating & review system**
 - [ ] **Recurring pickup subscriptions**
 - [ ] **Community recycling leaderboards**
 - [ ] **Carbon offset certificate downloads**
-- [ ] **Payment gateway** (Stripe/Razorpay) for premium services
 - [ ] **Waste-to-art marketplace** (upcycled creations)
 
 ---
