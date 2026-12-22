@@ -83,10 +83,62 @@ router.get("/dashboard", async (req, res) => {
       .sort({ createdAt: 1 })
       .select("fullName place licenseNumber createdAt");
 
+    // Weekly totals for the last 8 weeks (Monday-based weeks)
+    const WEEK_COUNT = 8;
+    const weekStart = startOfWeek(new Date());
+    weekStart.setDate(weekStart.getDate() - 7 * (WEEK_COUNT - 1));
+
+    const [weekBookings, weekOrders] = await Promise.all([
+      Booking.find({ createdAt: { $gte: weekStart } }).select(
+        "createdAt status pointsAwarded",
+      ),
+      Order.find({ createdAt: { $gte: weekStart } }).select(
+        "createdAt totalPoints status",
+      ),
+    ]);
+
+    const weekly = [];
+    for (let i = 0; i < WEEK_COUNT; i++) {
+      const start = new Date(weekStart);
+      start.setDate(weekStart.getDate() + i * 7);
+      weekly.push({
+        start: start.toISOString(),
+        label: start.toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+        }),
+        bookings: 0,
+        orders: 0,
+        points: 0,
+      });
+    }
+
+    // Index of the week (0..WEEK_COUNT-1) that contains the given date.
+    // Math.round removes the 1-hour drift from daylight saving changes.
+    const bucketOf = (date) =>
+      Math.round(
+        (startOfWeek(date) - weekStart) / (7 * 24 * 60 * 60 * 1000),
+      );
+
+    for (const b of weekBookings) {
+      const i = bucketOf(b.createdAt);
+      if (i < 0 || i >= WEEK_COUNT) continue;
+      weekly[i].bookings += 1;
+      // Points are credited only when a pickup is completed.
+      if (b.status === "completed") weekly[i].points += b.pointsAwarded || 0;
+    }
+
+    for (const o of weekOrders) {
+      const i = bucketOf(o.createdAt);
+      if (i < 0 || i >= WEEK_COUNT) continue;
+      if (o.status !== "cancelled") weekly[i].orders += 1;
+    }
+
     res.json({
       stats: { totalUsers, totalDrivers, pendingPickups, pendingVerifications },
       recentActivity: activity,
       pendingDrivers: pendingDriverList,
+      weekly,
     });
   } catch (err) {
     console.error(err);
@@ -358,6 +410,15 @@ router.get("/orders", async (req, res) => {
 // ══════════════════════════════════════════════════════════════════════════
 // Helpers
 // ══════════════════════════════════════════════════════════════════════════
+// Monday 00:00 (local time) of the week that contains `date`
+function startOfWeek(date) {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  const daysSinceMonday = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - daysSinceMonday);
+  return d;
+}
+
 function timeAgo(date) {
   const secs = Math.floor((Date.now() - new Date(date)) / 1000);
   if (secs < 60) return "just now";
