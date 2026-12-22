@@ -475,6 +475,7 @@
 // export default PickupOversight;
 
 import React, { useState, useEffect, useMemo } from "react";
+import ExportCsvButton from "../../Components/ExportCsvButton";
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 const formatDate = (iso) =>
@@ -705,6 +706,25 @@ const PickupOversight = () => {
                 ))}
               </select>
             </div>
+            <ExportCsvButton
+              filename="pickups.csv"
+              columns={[
+                { header: "Booking ID", accessor: (p) => p.id },
+                { header: "Customer", accessor: (p) => p.userName },
+                { header: "Driver", accessor: (p) => p.driverName ?? "" },
+                { header: "Place", accessor: (p) => p.place },
+                { header: "Scheduled Date", accessor: (p) => p.scheduledDate },
+                { header: "Status", accessor: (p) => p.status },
+                {
+                  header: "Items",
+                  accessor: (p) =>
+                    (p.items ?? [])
+                      .map((i) => `${i.wasteType} x${i.quantity}`)
+                      .join("; "),
+                },
+              ]}
+              rows={displayed}
+            />
           </div>
         </div>
 
