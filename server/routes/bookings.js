@@ -212,6 +212,102 @@ router.post(
   },
 );
 
+// ── POST /api/bookings/:id/cancel ─────────────────────────────────────────
+// User cancels their own booking. Allowed only before the driver starts.
+router.post("/:id/cancel", protect, requireUser, async (req, res) => {
+  try {
+    const booking = await Booking.findOne({
+      _id: req.params.id,
+      userId: req.user._id,
+    });
+    if (!booking)
+      return res.status(404).json({ message: "Booking not found" });
+
+    if (!["pending", "accepted"].includes(booking.status))
+      return res
+        .status(400)
+        .json({ message: "This pickup can no longer be cancelled" });
+
+    const previousDriver = booking.driverId;
+    booking.status = "cancelled";
+    await booking.save();
+
+    // Close open driver notifications for this booking
+    await Notification.updateMany(
+      { bookingId: booking._id },
+      { $set: { isRead: true } },
+    );
+
+    // Tell the assigned driver, if any
+    if (previousDriver) {
+      await Notification.create({
+        driverId: previousDriver,
+        bookingId: booking._id,
+        message: `Pickup in ${booking.location} on ${booking.scheduledDate} was cancelled by the user`,
+      });
+    }
+
+    res.json({ message: "Pickup cancelled" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// ── PATCH /api/bookings/:id/reschedule ────────────────────────────────────
+// User changes the date and time slot of their own booking.
+router.patch("/:id/reschedule", protect, requireUser, async (req, res) => {
+  try {
+    const { scheduledDate, timeSlot } = req.body;
+    if (!scheduledDate || !timeSlot)
+      return res
+        .status(400)
+        .json({ message: "New date and time slot are required" });
+
+    const booking = await Booking.findOne({
+      _id: req.params.id,
+      userId: req.user._id,
+    });
+    if (!booking)
+      return res.status(404).json({ message: "Booking not found" });
+
+    if (!["pending", "accepted"].includes(booking.status))
+      return res
+        .status(400)
+        .json({ message: "This pickup can no longer be rescheduled" });
+
+    booking.scheduledDate = scheduledDate;
+    booking.timeSlot = timeSlot;
+    await booking.save();
+
+    // Notify drivers again if no driver has accepted yet
+    if (booking.status === "pending") {
+      const drivers = await Driver.find({
+        place: { $regex: new RegExp(`^${booking.location.trim()}$`, "i") },
+        isVerified: true,
+      });
+      if (drivers.length) {
+        await Notification.insertMany(
+          drivers.map((d) => ({
+            driverId: d._id,
+            bookingId: booking._id,
+            message: `Pickup in ${booking.location} was rescheduled to ${scheduledDate}`,
+          })),
+        );
+      }
+    }
+
+    res.json({
+      message: "Pickup rescheduled",
+      scheduledDate: booking.scheduledDate,
+      timeSlot: booking.timeSlot,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 // ── GET /api/bookings/:id ──────────────────────────────────────────────────
 // Get single booking detail — accessible by the assigned driver OR the booking's user
 router.get("/:id", protect, async (req, res) => {
