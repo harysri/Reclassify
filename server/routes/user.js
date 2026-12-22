@@ -135,6 +135,7 @@ router.get("/pickups", async (req, res) => {
     const formatted = pickups.map((p) => ({
       id: p._id,
       date: p.scheduledDate,
+      timeSlot: p.timeSlot,
       status: p.status,
       items: p.items,
       points: p.pointsAwarded,
