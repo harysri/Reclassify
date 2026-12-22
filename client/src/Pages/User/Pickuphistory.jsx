@@ -401,6 +401,7 @@
 //updated with backend integration
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 // ── API Configuration ─────────────────────────────────────────────────────
 const API_BASE_URL = "http://localhost:5000/api";
@@ -461,6 +462,15 @@ const STATUS_CONFIG = {
   },
 };
 
+// Time slots offered to the user — matches SchedulePickup
+const TIME_SLOTS = [
+  { id: "morning", label: "Morning", range: "8:00 AM – 12:00 PM" },
+  { id: "afternoon", label: "Afternoon", range: "12:00 PM – 4:00 PM" },
+  { id: "evening", label: "Evening", range: "4:00 PM – 8:00 PM" },
+];
+
+const todayString = () => new Date().toISOString().split("T")[0];
+
 const StatusBadge = ({ status }) => {
   const cfg = STATUS_CONFIG[status] ?? {
     label: status,
@@ -482,6 +492,11 @@ const PickupHistory = () => {
   const [pickups, setPickups] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [busyId, setBusyId] = useState(null);
+  const [cancelTarget, setCancelTarget] = useState(null);
+  const [reschedTarget, setReschedTarget] = useState(null);
+  const [reschedDate, setReschedDate] = useState("");
+  const [reschedSlot, setReschedSlot] = useState("");
 
   // ── Fetch pickup history ─────────────────────────────────────────────────
   const fetchPickups = useCallback(async () => {
@@ -515,6 +530,69 @@ const PickupHistory = () => {
   useEffect(() => {
     fetchPickups();
   }, [fetchPickups]);
+
+  // ── Cancel a booking ─────────────────────────────────────────────────────
+  const handleCancel = async (id) => {
+    setBusyId(id);
+    const toastId = toast.loading("Cancelling pickup...");
+    try {
+      const res = await fetch(`${API_BASE_URL}/bookings/${id}/cancel`, {
+        method: "POST",
+        headers: getAuthHeaders(),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Could not cancel pickup");
+      toast.success("Pickup cancelled", { id: toastId });
+      setCancelTarget(null);
+      fetchPickups();
+    } catch (err) {
+      toast.error(err.message || "Could not cancel pickup", { id: toastId });
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // ── Reschedule a booking ─────────────────────────────────────────────────
+  const openReschedule = (pickup) => {
+    setReschedTarget(pickup);
+    setReschedDate(pickup.date);
+    setReschedSlot(
+      TIME_SLOTS.some((s) => s.range === pickup.timeSlot)
+        ? pickup.timeSlot
+        : TIME_SLOTS[0].range,
+    );
+  };
+
+  const handleReschedule = async (e) => {
+    e.preventDefault();
+    if (!reschedDate || !reschedSlot) {
+      toast.error("Choose a date and time slot");
+      return;
+    }
+    const id = reschedTarget.id;
+    setBusyId(id);
+    const toastId = toast.loading("Rescheduling pickup...");
+    try {
+      const res = await fetch(`${API_BASE_URL}/bookings/${id}/reschedule`, {
+        method: "PATCH",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({
+          scheduledDate: reschedDate,
+          timeSlot: reschedSlot,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok)
+        throw new Error(data.message || "Could not reschedule pickup");
+      toast.success("Pickup rescheduled", { id: toastId });
+      setReschedTarget(null);
+      fetchPickups();
+    } catch (err) {
+      toast.error(err.message || "Could not reschedule pickup", { id: toastId });
+    } finally {
+      setBusyId(null);
+    }
+  };
 
   // ── Summary stats derived from real data ─────────────────────────────────
   const stats = useMemo(
@@ -658,6 +736,9 @@ const PickupHistory = () => {
                     <th className="px-6 py-4 text-right text-emerald-950 font-extrabold uppercase tracking-wider text-sm">
                       Points
                     </th>
+                    <th className="px-6 py-4 text-right text-emerald-950 font-extrabold uppercase tracking-wider text-sm">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
 
@@ -684,6 +765,9 @@ const PickupHistory = () => {
                           <td className="px-6 py-4 text-right">
                             <Skeleton className="h-4 w-12 rounded ml-auto" />
                           </td>
+                          <td className="px-6 py-4 text-right">
+                            <Skeleton className="h-6 w-28 rounded ml-auto" />
+                          </td>
                         </tr>
                       ))
                     : pickups.map((pickup) => (
@@ -701,6 +785,11 @@ const PickupHistory = () => {
                           {/* Date */}
                           <td className="px-6 py-4 text-emerald-700 text-sm font-medium whitespace-nowrap">
                             {formatDate(pickup.date)}
+                            {pickup.timeSlot && (
+                              <span className="block text-xs text-emerald-500 font-normal">
+                                {pickup.timeSlot}
+                              </span>
+                            )}
                           </td>
 
                           {/* Items */}
@@ -747,6 +836,32 @@ const PickupHistory = () => {
                                 : "—"}
                             </span>
                           </td>
+
+                          {/* Actions */}
+                          <td className="px-6 py-4 text-right whitespace-nowrap">
+                            {["pending", "accepted"].includes(pickup.status) ? (
+                              <div className="flex justify-end gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => openReschedule(pickup)}
+                                  disabled={busyId === pickup.id}
+                                  className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider border-2 border-emerald-950 shadow-[2px_2px_0px_rgba(6,78,59,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all disabled:opacity-50"
+                                >
+                                  Reschedule
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setCancelTarget(pickup)}
+                                  disabled={busyId === pickup.id}
+                                  className="px-3 py-1.5 bg-red-500 text-white text-xs font-bold uppercase tracking-wider border-2 border-red-900 shadow-[2px_2px_0px_rgba(127,29,29,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all disabled:opacity-50"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            ) : (
+                              <span className="text-emerald-400 text-sm">—</span>
+                            )}
+                          </td>
                         </tr>
                       ))}
                 </tbody>
@@ -756,7 +871,7 @@ const PickupHistory = () => {
                   <tfoot className="bg-emerald-50 border-t-4 border-emerald-950">
                     <tr>
                       <td
-                        colSpan={5}
+                        colSpan={6}
                         className="px-6 py-4 font-extrabold text-emerald-950 uppercase tracking-wider text-sm"
                       >
                         Total Points Earned
@@ -769,6 +884,94 @@ const PickupHistory = () => {
                 )}
               </table>
             </div>
+          </div>
+        )}
+
+        {/* Cancel confirm modal */}
+        {cancelTarget && (
+          <div className="fixed inset-0 z-50 bg-emerald-950/60 flex items-center justify-center px-4">
+            <div className="bg-white border-4 border-emerald-950 shadow-[8px_8px_0px_rgba(6,78,59,1)] p-6 max-w-sm w-full">
+              <h3 className="text-xl font-extrabold text-emerald-950 mb-2">
+                Cancel this pickup?
+              </h3>
+              <p className="text-emerald-700 text-sm font-medium mb-6">
+                Pickup on {formatDate(cancelTarget.date)} will be cancelled. This
+                cannot be undone.
+              </p>
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => setCancelTarget(null)}
+                  disabled={busyId === cancelTarget.id}
+                  className="flex-1 py-2.5 bg-white text-emerald-950 font-bold uppercase tracking-wider text-sm border-4 border-emerald-950 shadow-[3px_3px_0px_rgba(6,78,59,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+                >
+                  Keep
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCancel(cancelTarget.id)}
+                  disabled={busyId === cancelTarget.id}
+                  className="flex-1 py-2.5 bg-red-500 text-white font-bold uppercase tracking-wider text-sm border-4 border-red-900 shadow-[3px_3px_0px_rgba(127,29,29,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all disabled:opacity-50"
+                >
+                  {busyId === cancelTarget.id ? "Cancelling..." : "Cancel pickup"}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Reschedule modal */}
+        {reschedTarget && (
+          <div className="fixed inset-0 z-50 bg-emerald-950/60 flex items-center justify-center px-4">
+            <form
+              onSubmit={handleReschedule}
+              className="bg-white border-4 border-emerald-950 shadow-[8px_8px_0px_rgba(6,78,59,1)] p-6 max-w-sm w-full"
+            >
+              <h3 className="text-xl font-extrabold text-emerald-950 mb-4">
+                Reschedule pickup
+              </h3>
+              <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
+                New date
+              </label>
+              <input
+                type="date"
+                value={reschedDate}
+                min={todayString()}
+                onChange={(e) => setReschedDate(e.target.value)}
+                className="w-full mb-4 px-3 py-2 border-4 border-emerald-950 font-bold text-emerald-950 focus:outline-none"
+              />
+              <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
+                New time slot
+              </label>
+              <select
+                value={reschedSlot}
+                onChange={(e) => setReschedSlot(e.target.value)}
+                className="w-full mb-6 px-3 py-2 border-4 border-emerald-950 font-bold text-emerald-950 focus:outline-none"
+              >
+                {TIME_SLOTS.map((slot) => (
+                  <option key={slot.id} value={slot.range}>
+                    {slot.label} ({slot.range})
+                  </option>
+                ))}
+              </select>
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => setReschedTarget(null)}
+                  disabled={busyId === reschedTarget.id}
+                  className="flex-1 py-2.5 bg-white text-emerald-950 font-bold uppercase tracking-wider text-sm border-4 border-emerald-950 shadow-[3px_3px_0px_rgba(6,78,59,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+                >
+                  Back
+                </button>
+                <button
+                  type="submit"
+                  disabled={busyId === reschedTarget.id}
+                  className="flex-1 py-2.5 bg-emerald-600 text-white font-bold uppercase tracking-wider text-sm border-4 border-emerald-950 shadow-[3px_3px_0px_rgba(6,78,59,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all disabled:opacity-50"
+                >
+                  {busyId === reschedTarget.id ? "Saving..." : "Save new date"}
+                </button>
+              </div>
+            </form>
           </div>
         )}
       </div>
