@@ -455,6 +455,65 @@ const getAuthHeaders = () => ({
   Authorization: `Bearer ${localStorage.getItem("token")}`,
 });
 
+// ── Weekly bar chart (CSS bars, one series) ────────────────────────────────
+const WeeklyBarChart = ({ title, data, field, barClass }) => {
+  const total = data.reduce((sum, week) => sum + (week[field] || 0), 0);
+  const max = Math.max(...data.map((week) => week[field] || 0), 0);
+
+  return (
+    <div>
+      <div className="flex items-baseline justify-between mb-3">
+        <h3 className="font-extrabold uppercase tracking-wider text-sm text-emerald-950">
+          {title}
+        </h3>
+        <span className="text-xs font-bold text-emerald-600">
+          Total: {total.toLocaleString()}
+        </span>
+      </div>
+
+      <div className="flex items-stretch gap-2 h-40 border-b-4 border-emerald-950 pt-6">
+        {data.map((week) => {
+          const value = week[field] || 0;
+          const pct = max > 0 ? (value / max) * 100 : 0;
+          const height = value > 0 ? Math.max(pct, 4) : 0;
+
+          return (
+            <div key={week.start} className="relative flex-1 h-full">
+              <span
+                className="absolute left-0 right-0 text-center text-[10px] font-bold text-emerald-800"
+                style={{ bottom: `calc(${height}% + 4px)` }}
+              >
+                {value.toLocaleString()}
+              </span>
+              <div
+                className={`absolute bottom-0 left-0 right-0 ${barClass} border-2 border-b-0 border-emerald-950`}
+                style={{ height: `${height}%` }}
+                title={`${week.label}: ${value.toLocaleString()}`}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="flex gap-2 mt-1">
+        {data.map((week) => {
+          const [day, month] = week.label.split(" ");
+          return (
+            <span
+              key={week.start}
+              className="flex-1 text-center text-[10px] leading-tight font-bold text-emerald-600"
+            >
+              {day}
+              <br />
+              {month}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 // ── Main component ─────────────────────────────────────────────────────────
 const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -462,6 +521,7 @@ const AdminDashboard = () => {
   const [stats, setStats] = useState(null);
   const [recentActivity, setRecentActivity] = useState([]);
   const [pendingDrivers, setPendingDrivers] = useState([]);
+  const [weekly, setWeekly] = useState([]);
 
   // ── Fetch Dashboard Data ────────────────────────────────────────────────
   useEffect(() => {
@@ -484,6 +544,7 @@ const AdminDashboard = () => {
         setStats(data.stats);
         setRecentActivity(data.recentActivity);
         setPendingDrivers(data.pendingDrivers);
+        setWeekly(Array.isArray(data.weekly) ? data.weekly : []);
       } catch (err) {
         setError(err.message || "Failed to load dashboard. Please refresh.");
       } finally {
@@ -704,6 +765,49 @@ const AdminDashboard = () => {
                   </p>
                 </Link>
               ))}
+        </div>
+
+        {/* Weekly totals — last 8 weeks */}
+        <div className="bg-white border-4 border-emerald-950 p-6 shadow-[8px_8px_0px_rgba(6,78,59,1)] mb-8">
+          <h2 className="text-2xl font-extrabold text-emerald-950 mb-1">
+            Weekly Totals
+          </h2>
+          <p className="text-sm text-emerald-600 font-medium mb-6 pb-4 border-b-4 border-emerald-100">
+            Per week, last 8 weeks
+          </p>
+
+          {loading ? (
+            <div className="grid md:grid-cols-3 gap-8">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-56 w-full rounded" />
+              ))}
+            </div>
+          ) : weekly.length === 0 ? (
+            <p className="text-emerald-500 font-medium text-center py-8">
+              No weekly data yet
+            </p>
+          ) : (
+            <div className="grid md:grid-cols-3 gap-8">
+              <WeeklyBarChart
+                title="Bookings"
+                data={weekly}
+                field="bookings"
+                barClass="bg-orange-500"
+              />
+              <WeeklyBarChart
+                title="Orders"
+                data={weekly}
+                field="orders"
+                barClass="bg-emerald-600"
+              />
+              <WeeklyBarChart
+                title="Points awarded"
+                data={weekly}
+                field="points"
+                barClass="bg-purple-600"
+              />
+            </div>
+          )}
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
