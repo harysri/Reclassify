@@ -408,6 +408,7 @@
 //update with real API integration when backend routes are ready
 
 import React, { useState, useEffect, useMemo } from "react";
+import ExportCsvButton from "../../Components/ExportCsvButton";
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 const Skeleton = ({ className = "" }) => (
@@ -616,6 +617,24 @@ const DriverManagement = () => {
                 </button>
               ))}
             </div>
+            <ExportCsvButton
+              filename="drivers.csv"
+              columns={[
+                { header: "Name", accessor: (d) => d.fullName },
+                { header: "Email", accessor: (d) => d.email },
+                { header: "License Number", accessor: (d) => d.licenseNumber },
+                { header: "Place", accessor: (d) => d.place },
+                {
+                  header: "Completed Pickups",
+                  accessor: (d) => d.completedPickups,
+                },
+                {
+                  header: "Verified",
+                  accessor: (d) => (d.isVerified ? "Yes" : "No"),
+                },
+              ]}
+              rows={displayed}
+            />
           </div>
         </div>
 
