@@ -454,6 +454,7 @@
 //updated with backend api integration
 
 import React, { useState, useEffect, useMemo } from "react";
+import ExportCsvButton from "../../Components/ExportCsvButton";
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 const formatDate = (iso) =>
@@ -705,6 +706,22 @@ const OrdersOverview = () => {
               </button>
             ))}
           </div>
+          <ExportCsvButton
+            filename="orders.csv"
+            columns={[
+              { header: "Order ID", accessor: (o) => o.id },
+              { header: "Customer", accessor: (o) => o.userName },
+              {
+                header: "Date",
+                accessor: (o) =>
+                  o.date ? new Date(o.date).toLocaleDateString("en-GB") : "",
+              },
+              { header: "Items", accessor: (o) => o.items },
+              { header: "Points", accessor: (o) => o.totalPoints },
+              { header: "Status", accessor: (o) => o.status },
+            ]}
+            rows={displayed}
+          />
         </div>
 
         {/* Inline error (post-load) */}
