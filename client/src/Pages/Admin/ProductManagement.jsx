@@ -979,6 +979,7 @@
 //updated with api integration
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import ExportCsvButton from "../../Components/ExportCsvButton";
 
 // ── Skeleton ───────────────────────────────────────────────────────────────
 const Skeleton = ({ className = "" }) => (
@@ -1391,12 +1392,29 @@ const ProductManagement = () => {
               </div>
             )}
           </div>
-          <button
-            onClick={openAdd}
-            className="px-6 py-3 bg-purple-600 text-white font-bold uppercase tracking-wider border-4 border-purple-950 shadow-[4px_4px_0px_rgba(88,28,135,1)] hover:shadow-[2px_2px_0px_rgba(88,28,135,1)] hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
-          >
-            ➕ Add Product
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <ExportCsvButton
+              filename="products.csv"
+              columns={[
+                { header: "Name", accessor: (p) => p.name },
+                { header: "Description", accessor: (p) => p.description },
+                { header: "Category", accessor: (p) => p.category },
+                { header: "Points", accessor: (p) => p.points },
+                { header: "Stock", accessor: (p) => p.stock },
+                {
+                  header: "Active",
+                  accessor: (p) => (p.isActive ? "Yes" : "No"),
+                },
+              ]}
+              rows={displayed}
+            />
+            <button
+              onClick={openAdd}
+              className="px-6 py-3 bg-purple-600 text-white font-bold uppercase tracking-wider border-4 border-purple-950 shadow-[4px_4px_0px_rgba(88,28,135,1)] hover:shadow-[2px_2px_0px_rgba(88,28,135,1)] hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+            >
+              ➕ Add Product
+            </button>
+          </div>
         </div>
 
         {/* Search */}
